@@ -1,0 +1,35 @@
+"""Imported libraries"""
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load the dataset
+df = pd.read_csv('./regression/regression/data/resale_transactions.csv')
+
+# Replace 'FOUR ROOM' with '4 ROOM' in the 'flat_type' column
+df['flat_type'] = df['flat_type'].replace('FOUR ROOM', '4 ROOM')
+
+# Verify the changes
+print(df['flat_type'].value_counts())
+
+# Set the aesthetic style of the plots
+sns.set_style("whitegrid")
+
+# Bar chart for flat type with annotations
+plt.figure(figsize=(10, 6))
+count_plot = sns.countplot(x='flat_type', data=df)
+plt.title('Count of Different Flat Types')
+plt.xlabel('Flat Type')
+plt.ylabel('Count')
+plt.xticks(rotation=45)
+
+# Annotate the bars with the frequency count
+for p in count_plot.patches:
+    count_plot.annotate(format(p.get_height(), '.0f'),
+                        (p.get_x() + p.get_width() / 2., p.get_height()),
+                        ha='center', va='center',
+                        xytext=(0, 9),
+                        textcoords='offset points')
+
+# Show the bar chart
+plt.show()
