@@ -12,6 +12,9 @@ df['flat_type'] = df['flat_type'].replace('FOUR ROOM', '4 ROOM')
 # Verify the changes
 print(df['flat_type'].value_counts())
 
+# Obtain the mean prices of resale_flats (mean, std, median, max)
+print(df.describe().T)
+
 # Set the aesthetic style of the plots
 sns.set_style("whitegrid")
 
