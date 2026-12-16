@@ -16,12 +16,19 @@ print(df['flat_type'].value_counts())
 sns.set_style("whitegrid")
 
 # Bar chart for flat type with annotations
-plt.figure(figsize=(10, 6))
+plt.figure('Bar Chart', figsize=(10, 6))
 count_plot = sns.countplot(x='flat_type', data=df)
 plt.title('Count of Different Flat Types')
 plt.xlabel('Flat Type')
 plt.ylabel('Count')
 plt.xticks(rotation=45)
+
+# Histogram for resale price
+plt.figure('Histogram', figsize=(10, 6))
+sns.histplot(df['resale_price'], kde=True)
+plt.title('Distribution of Resale Price')
+plt.xlabel('Resale Price')
+plt.ylabel('Frequency')
 
 # Annotate the bars with the frequency count
 for p in count_plot.patches:
@@ -31,5 +38,5 @@ for p in count_plot.patches:
                         xytext=(0, 9),
                         textcoords='offset points')
 
-# Show the bar chart
+# Show the bar chart / histogram
 plt.show()
