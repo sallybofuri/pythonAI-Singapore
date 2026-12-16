@@ -33,6 +33,25 @@ plt.title('Distribution of Resale Price')
 plt.xlabel('Resale Price')
 plt.ylabel('Frequency')
 
+# Count the Line Chart
+month_counts = df['month'].value_counts().sort_index()
+
+# Create the Line Chart
+plt.figure('Line Chart', figsize=(14, 7))
+line_plot = sns.lineplot(x=month_counts.index,
+                         y=month_counts.values, marker='o')
+
+# Annotate the Data Points
+for x, y in zip(month_counts.index, month_counts.values):
+    plt.text(x, y, f'{y}', ha='center', va='bottom')
+
+# Label the Chart
+plt.title('Trend of Number of Resale Listings Over the Months')
+plt.xlabel('Month')
+plt.ylabel('Number of Resale Listings')
+plt.xticks(rotation=45)
+plt.tight_layout()
+
 # Annotate the bars with the frequency count
 for p in count_plot.patches:
     count_plot.annotate(format(p.get_height(), '.0f'),
