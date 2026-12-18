@@ -26,6 +26,14 @@ plt.xlabel('Flat Type')
 plt.ylabel('Count')
 plt.xticks(rotation=45)
 
+# Annotate the bars with the frequency count
+for p in count_plot.patches:
+    count_plot.annotate(format(p.get_height(), '.0f'),
+                        (p.get_x() + p.get_width() / 2., p.get_height()),
+                        ha='center', va='center',
+                        xytext=(0, 9),
+                        textcoords='offset points')
+
 # Histogram for resale price
 plt.figure('Histogram', figsize=(10, 6))
 sns.histplot(df['resale_price'], kde=True)
@@ -52,13 +60,5 @@ plt.ylabel('Number of Resale Listings')
 plt.xticks(rotation=45)
 plt.tight_layout()
 
-# Annotate the bars with the frequency count
-for p in count_plot.patches:
-    count_plot.annotate(format(p.get_height(), '.0f'),
-                        (p.get_x() + p.get_width() / 2., p.get_height()),
-                        ha='center', va='center',
-                        xytext=(0, 9),
-                        textcoords='offset points')
-
-# Show the bar chart / histogram
+# Show the bar chart / histogram / line chart
 plt.show()
